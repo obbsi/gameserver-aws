@@ -8,7 +8,7 @@ Basé sur [le projet de Kevin Monvoisin](https://github.com/Synchroneyes/gameser
 
 ## Comment ça marche ?
 
-Avec `/create-host`, le joueur choisit le type de serveur et le nombre de participants. Le bot consomme un ticket, déploie le serveur sur AWS et communique son adresse dans un salon privé.
+Avec `/create-host`, le joueur choisit le type de serveur et le nombre de participants. Cette action consomme un ticket, déploie le serveur sur AWS et communique l'adresse dans un salon privé.
 
 Les tickets sont distribués via `/tickets` en deux formats, **Mini** (moins de 12 joueurs) et **Max** (plus de 12 joueurs).
 
@@ -22,8 +22,9 @@ Vous devez disposer d’un compte AWS avec AWS CLI configuré, de Python 3, de T
 
 > **Note**  
 > Les frais d’hébergement sont facturés au titulaire du compte AWS.
+>Une partie de 2 heures est facturée en moyenne 0,48€ selon les stacks AWS utilisées. 
 
-Créez une application Discord, invitez le bot sur votre serveur et activez **Message Content**. Accordez-lui les permissions nécessaires pour gérer les salons et publier les annonces.
+Créez une application Discord dédiée, invitez le bot sur votre serveur et activez **Message Content**. Accordez-lui les permissions nécessaires pour gérer les salons et publier les annonces.
 
 Pour récupérer les identifiants des salons et des rôles, activez le **mode développeur** dans les paramètres avancés de Discord, puis faites un clic droit sur l’élément concerné et copiez son identifiant.
 
@@ -43,9 +44,9 @@ python3 Make.py configure
 
 ### 2. Configuration du serveur Minecraft
 
-Préparez votre mode de jeu dans `docker/server/` avec un `server.jar` compatible Java 8, vos plugins et vos fichiers de configuration.
+Préparez votre template dans `docker/server/` avec un `server.jar` compatible Java 8, vos plugins et vos fichiers de configuration.
 
-Après avoir accepté l’EULA Minecraft, ajoutez `eula=true` dans `eula.txt`. Si vous fournissez votre propre `server.properties`, activez `enable-query=true` sur le port `25565`.
+Ajoutez `eula=true` dans `eula.txt`. Si vous fournissez votre propre `server.properties`, activez `enable-query=true` sur le port `25565`.
 
 Pour une version plus récente de Java, adaptez l’image Docker et les options JVM de `docker/scripts/init.sh`.
 
@@ -110,4 +111,4 @@ docker compose up -d
 
 ## Références
 
-Pour comprendre les choix d’architecture du projet d’origine, je me suis appuyé sur [l’article de Kevin Monvoisin](https://medium.com/@monvoisinkevin/1fb9a943bd38).
+Pour comprendre les choix d’architecture du projet, je me suis appuyé sur [l’article de Kevin Monvoisin](https://medium.com/@monvoisinkevin/1fb9a943bd38) et de son projet initial.
